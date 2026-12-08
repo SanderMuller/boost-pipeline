@@ -34,9 +34,6 @@ draft until it ships.
   ```php
   // config/boost-pipeline.php
   'open_run' => ['require_installed_lock' => false],
-  
-  
-  
   ```
 
 ### Added
@@ -259,18 +256,6 @@ any of them would walk without running anything first.
     pint parallel ......................................... Formatting · backend
     lint parallel ........................................ Formatting · frontend
     suite .................................................. Tests · every scope
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   Two things it states rather than implies. An untagged step is selected in **every** scope, so
   `--only=frontend` above runs `lint` and `suite` both; printing nothing after the phase left that
@@ -817,28 +802,6 @@ consuming applications; no API removed and no verdict changed.
   … 380 lines omitted …
   400
   Full output: storage/logs/pipeline/r-d2634f-noisy-slow.log
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
 - **Dropped output is now reported as lost when no log holds it**, on every verdict — passed, failed
   and error. When the log write fails, the pointer is correctly absent and the bound still fires, so
@@ -970,33 +933,6 @@ Three pieces of adoption feedback on 0.10.0. No API changes.
   ERROR  No pipeline run has been recorded here. A receipt written before 0.10.0 is still at
   [storage/logs/pipeline/receipt.json], and is deliberately not read: it predates the keys this
   command needs, and unknown is not clean. Open a new run — then that file is safe to delete.
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   Unchanged when there is no legacy file: a project that never ran an older version still gets the
   short message, because for it nothing has genuinely been verified.
@@ -1057,34 +993,6 @@ had to answer all of them.
               $steps->in(Agent::class)->append(Skill::run('/release-notes'));
           }),
   ];
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   A file that returns a single `Pipeline` keeps working and is named `default`.
   
@@ -1095,34 +1003,6 @@ had to answer all of them.
   ```
   open_run(pipeline: "release")
   php artisan pipeline:verify --pipeline=release
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
 - **Each pipeline keeps its own cursor**, so an agent can leave the release pipeline part-walked,
   work in the PR pipeline, and come back to where it was. Coming back is not a promise that
@@ -1241,35 +1121,6 @@ found by an independent review and each confirmed against a real receipt before 
   [typecheck], [test-js], [lint-all]. 1 step(s) rewrote the tree rather than checking it and are not
   counted. 2 step(s) were only acknowledged and are not counted, so this is not a claim that the
   tree is verified.
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   Exit 0 alone never said which checks ran, so a caller skipping work on the strength of it could be
   skipping a check the pipeline does not hold. This does not close that gap — a pipeline declaring
@@ -1306,70 +1157,10 @@ hear yes to it. This release adds the narrower question, with the guards that an
   
   ```bash
   php artisan pipeline:verify --server-verified
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   ```
   Run [r-4f2a] passed all 6 step(s) the server verified against this tree. 2 step(s) were only
   acknowledged and are not counted, so this is not a claim that the tree is verified.
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   A run that sequences agent work holds acknowledged steps, so `all_verified` stays false however
   green the shell steps are. That answer is correct and never changes, which makes it useless for
@@ -1454,71 +1245,9 @@ migration.
   $steps->in(Formatting::class)
       ->append(Shell::run('vendor/bin/pint --test')->tagged('backend'))
       ->append(Shell::run('yarn lint-all')->tagged('frontend'));
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   ```
   open_run(only: "backend")
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   A step with no tag runs in every scope, so tagging one step never drops the ones carrying none. A
   step may hold several tags and matches on any of them. Matching is case-sensitive, and an empty
@@ -1646,39 +1375,6 @@ migration.
       $steps->append(Shell::run('composer phpstan'));
       $steps->append(Shell::run('node_modules/.bin/tsc --noEmit'));
   });
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   One `next_step` call runs both and returns both verdicts. Three commands running at once is still
   one thing in front of the agent, so the one-step-at-a-time guarantee is untouched.
@@ -1767,40 +1463,6 @@ migration.
           instruction: 'Review the error handling in files changed since main. Ignore style and tests.'))
       ->append(Skill::run('/code-review', id: 'tests',
           instruction: 'Judge whether the tests would catch a regression in this change.'));
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   Give each step an explicit `id` when several invoke the same skill: an id is derived from the
   invocation, so two `/code-review` steps both derive `code-review`, and a duplicate id throws when
@@ -2045,43 +1707,6 @@ migration of each one.
       Skill::run('/eye-verification')
           ->proving('find storage/verify -name "*.png" -newer .git/HEAD | grep -q .')
   );
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   A run whose skill steps all carry proofs can reach `all_verified`, which was impossible for any
   configuration with an `Agent` phase.
@@ -2139,44 +1764,6 @@ applies to itself a check it had only been recommending.
   
   ```bash
   vendor/bin/pint --test . .config
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   An `exclude` entry in `pint.json` is unrelated — there is no `include`. Naming the analyser
   alone, as the 0.3.1 note did, was half the advice.
