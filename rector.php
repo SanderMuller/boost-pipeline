@@ -6,6 +6,7 @@ use Rector\Carbon\Rector\FuncCall\DateFuncCallToCarbonRector;
 use Rector\Carbon\Rector\FuncCall\TimeFuncCallToCarbonRector;
 use Rector\Carbon\Rector\New_\DateTimeInstanceToCarbonRector;
 use RectorLaravel\Rector\ArrayDimFetch\ServerVariableToRequestFacadeRector;
+use RectorLaravel\Rector\FuncCall\UnlinkFuncCallToFileFacadeDeleteRector;
 use RectorLaravel\Rector\StaticCall\CarbonToDateFacadeRector;
 use SanderMuller\RectorPreset\Preset;
 
@@ -38,4 +39,7 @@ return Preset::package()
         TimeFuncCallToCarbonRector::class,
         DateTimeInstanceToCarbonRector::class,
         CarbonToDateFacadeRector::class,
+        // `File::delete()` needs a container as well. The stores and runners
+        // delete their own files and should not need one.
+        UnlinkFuncCallToFileFacadeDeleteRector::class,
     ]);
