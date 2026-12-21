@@ -42,18 +42,14 @@
         "pestphp/pest-plugin-laravel": "^5.0",
         "pestphp/pest-plugin-phpstan": "^5.0",
         "pestphp/pest-plugin-rector": "^5.0",
-        "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
-        "phpstan/phpstan-strict-rules": "^2.0",
         "rector/rector": "^2.5",
         "sandermuller/boost-skills": "^2.27.0",
         "sandermuller/package-boost-laravel": "^1.0",
+        "sandermuller/phpstan-preset": "^2.4",
         "sandermuller/rector-preset": "~2.9.0",
-        "spaze/phpstan-disallowed-calls": "^4.13",
-        "symplify/phpstan-rules": "~14.16.0",
-        "tomasvotruba/cognitive-complexity": "~1.2.0",
-        "tomasvotruba/type-coverage": "^2.3"
+        "symplify/phpstan-rules": "^14.19",
+        "tomasvotruba/cognitive-complexity": "~1.2.0"
     },
     "bin": [
         "bin/boost-pipeline-mcp"

@@ -1,2 +1,13 @@
 parameters:
-    ignoreErrors: []
+	ignoreErrors:
+		-
+			rawMessage: 'Function "method_exists()" cannot be used/left in the code'
+			identifier: symplify.forbiddenFuncCall
+			count: 1
+			path: src/Mcp/McpSurface.php
+
+		-
+			rawMessage: 'Function "spl_autoload_register()" cannot be used/left in the code'
+			identifier: symplify.forbiddenFuncCall
+			count: 2
+			path: tests/Feature/ConfigReloadTest.php
