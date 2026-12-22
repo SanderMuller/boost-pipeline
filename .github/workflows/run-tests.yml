@@ -36,7 +36,7 @@ jobs:
       matrix:
         include:
           # PHP floor is 8.4 — Pest 5 requires PHP ^8.4. `php: ^8.4` also admits
-          # 8.5, so both are covered below.
+          # 8.5 and 8.6, so all three are covered below.
           # Laravel 12 needs testbench 10, which pins symfony/process ^7.2 while
           # Pest 5 needs ^8.1 — so the Laravel 12 cell runs the Pest 4 toolchain
           # instead (see the downgrade step below).
@@ -44,8 +44,9 @@ jobs:
           - { php: '8.4', laravel: '13.*', testbench: '11.*', stability: prefer-lowest }
           # Ceiling — highest supported combo
           - { php: '8.4', laravel: '13.*', testbench: '11.*', stability: prefer-stable }
-          # Highest PHP the `^8.4` constraint admits
+          # Newer PHP versions the `^8.4` constraint admits
           - { php: '8.5', laravel: '13.*', testbench: '11.*', stability: prefer-stable }
+          - { php: '8.6', laravel: '13.*', testbench: '11.*', stability: prefer-stable }
           # Laravel 12 — prefer-lowest, so this cell tests the floor of the declared
           # range rather than the newest 12.x release
           - { php: '8.4', laravel: '12.*', testbench: '10.*', stability: prefer-lowest, pest: '4' }
