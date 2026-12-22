@@ -15,7 +15,7 @@ return Preset::package()
     ->withParameters([
         'phpVersion' => [
             'min' => 80400,
-            'max' => 80599,
+            'max' => 80699,
         ],
         'symplify' => [
             'naming' => true,
