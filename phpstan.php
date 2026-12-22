@@ -8,7 +8,7 @@ return Preset::package()
     ->withBootstrapFiles(['phpstan-bootstrap.php'])
     ->withPaths(['src', 'tests', 'workbench', '.config'])
     ->withParameters([
-        'phpVersion' => ['min' => 80400, 'max' => 80599],
+        'phpVersion' => ['min' => 80400, 'max' => 80699],
         'symplify' => ['naming' => true, 'complexity' => true, 'configurable' => true, 'static' => true],
         'type_coverage' => ['constant' => 0],
         'type_perfect' => ['narrow_param' => false],
