@@ -10,7 +10,6 @@ return Preset::package()
     ->withParameters([
         'phpVersion' => ['min' => 80400, 'max' => 80599],
         'symplify' => ['naming' => true, 'complexity' => true, 'configurable' => true, 'static' => true],
-        'type_coverage' => ['constant' => 0],
         'type_perfect' => ['narrow_param' => false],
     ])
     // SHA-1 in the tree fingerprint is git's blob FORMAT, not a security
