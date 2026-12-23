@@ -6,10 +6,7 @@ use SanderMuller\PhpstanPreset\Preset;
 
 return Preset::package()
     ->withBootstrapFiles(['phpstan-bootstrap.php'])
-    ->withPaths([
-        'src',
-        'tests',
-        'workbench',
+    ->withAdditionalPaths([
         '.config',
     ])
     ->withParameters([
@@ -23,7 +20,6 @@ return Preset::package()
             'configurable' => true,
             'static' => true,
         ],
-        'type_perfect' => ['narrow_param' => false],
     ])
     // SHA-1 in the tree fingerprint is git's blob FORMAT, not a security
     // hash. The entry for a path has to equal the one git wrote into the
